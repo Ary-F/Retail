@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retail Banking Operations — MCQ Dashboard</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-secondary: #f6f8fa;
+      --card-bg: #ffffff;
+      --text: #111827;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --correct: #16a34a;
+      --correct-bg: #f0fdf4;
+      --correct-border: #86efac;
+      --wrong: #dc2626;
+      --wrong-bg: #fef2f2;
+      --wrong-border: #fca5a5;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0d1117;
+      --bg-secondary: #161b22;
+      --card-bg: #161b22;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #30363d;
+      --accent: #60a5fa;
+      --accent-soft: #1e293b;
+      --correct: #4ade80;
+      --correct-bg: #052e16;
+      --correct-border: #166534;
+      --wrong: #f87171;
+      --wrong-bg: #450a0a;
+      --wrong-border: #991b1b;
+      --shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 4rem;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+
+    .title-group h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .title-group p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text);
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    button.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    [data-theme="dark"] button.active {
+      color: #0d1117;
+      font-weight: 600;
+    }
+
+    /* Stats Bar */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .stat-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    /* Controls & Module Tabs */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .search-box {
+      flex: 1 1 240px;
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .search-box:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .module-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .module-tab {
+      background: var(--bg-secondary);
+      font-size: 0.82rem;
+      padding: 0.45rem 0.8rem;
+    }
+
+    .module-section {
+      margin-bottom: 2rem;
+    }
+
+    .module-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .module-header h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .module-count {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Question Cards */
+    .question-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .q-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+    }
+
+    .q-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.12rem 0.45rem;
+      border-radius: 5px;
+      margin-right: 0.4rem;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .option-btn {
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+      line-height: 1.45;
+      width: 100%;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      font-weight: 700;
+      min-width: 1.2rem;
+      color: var(--text-muted);
+    }
+
+    .option-btn.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .option-btn.correct .option-letter {
+      color: var(--correct);
+    }
+
+    .option-btn.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .option-btn.wrong .option-letter {
+      color: var(--wrong);
+    }
+
+    .feedback-tag {
+      margin-left: auto;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding-left: 0.5rem;
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-group">
+        <h1>Retail Banking Operations — MCQ Dashboard</h1>
+        <p>Grouped by module with interactive practice & answer key modes</p>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" type="button">🌙 Dark Mode</button>
+        <button id="shuffleBtn" type="button">🔀 Shuffle Questions</button>
+        <button id="resetBtn" type="button">↺ Reset Score</button>
+      </div>
+    </header>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Visible Questions</div>
+        <div class="stat-value" id="statTotal">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Answered</div>
+        <div class="stat-value" id="statAnswered">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Correct</div>
+        <div class="stat-value" id="statCorrect" style="color: var(--correct);">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Accuracy</div>
+        <div class="stat-value" id="statAccuracy">0%</div>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <div class="controls-bar">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-box"
+        placeholder="Search questions or keywords (e.g., SIPOC, Kaizen, BVN, EMV)..."
+      />
+      <div class="mode-switch">
+        <button id="practiceModeBtn" class="active" type="button">Practice Mode</button>
+        <button id="keyModeBtn" type="button">Answer Key Mode</button>
+      </div>
+    </div>
+
+    <div class="module-tabs" id="moduleTabs"></div>
+    <main id="quizContainer"></main>
+  </div>
+
+  <script>
+    const modules = [
+      {
+        id: "mod2",
+        name: "Module 2: Continuous Process Improvement in Retail Banking",
+        questions: [
+          {
+            num: 13,
+            q: "A bank runs a well-structured process that generates a steady stream of minor daily annoyances no single project warrants fixing. Which approach fits best?",
+            options: [
+              "Kaizen, because small everyday friction is best addressed through continuous incremental action.",
+              "Six Sigma, because a formal project is needed to rank which annoyance hurts most.",
+              "Business Process Re-Engineering, because annoyances prove the core design is broken.",
+              "Lean, because only a full value-stream map can uncover daily irritations."
+            ],
+            answer: 0
+          },
+          {
+            num: 14,
+            q: 'Which example best illustrates the BPR principle of "capture once"?',
+            options: [
+              "Asking applicants to submit each supporting document only once during onboarding.",
+              "Saving all scanned documents in one shared repository across departments.",
+              "Merging three departmental forms into a single combined application sheet.",
+              "Entering customer details once at first capture instead of re-keying them across three steps."
+            ],
+            answer: 3
+          },
+          {
+            num: 15,
+            q: 'A manager claims, "Our average card-delivery time meets target, so the process is healthy." What should you check?',
+            options: [
+              "Whether the target was set sensibly when the process was first documented.",
+              "How widely individual delivery times spread around that average, since customers feel the spread.",
+              "Whether the measure tracks true end-to-end time from the customer's viewpoint.",
+              "Whether the sample covers enough months to make the average statistically valid."
+            ],
+            answer: 1
+          },
+          {
+            num: 16,
+            q: "Under which condition would Business Process Re-Engineering be the wrong choice?",
+            options: [
+              "The process is fundamentally sound and simply under-performing its existing design.",
+              "The workflow crosses several units that must all accept structural changes.",
+              "High customer volume means any misstep during redesign will be visible to clients.",
+              "A legacy core system with no near-term replacement plan constrains the workflow."
+            ],
+            answer: 0
+          },
+          {
+            num: 17,
+            q: "In analysing remittance repair errors during Measure, which finding narrows the investigation most usefully?",
+            options: [
+              "Repairs jump on Mondays and month-end when branch volumes peak.",
+              "Two data fields account for sixty-two percent of all repairs in the quarter.",
+              "Each repair takes about fifteen minutes and needs supervisor sign-off.",
+              "Nine of seventy branches account for thirty-eight percent of total repairs."
+            ],
+            answer: 1
+          },
+          {
+            num: 18,
+            q: 'A team chooses "run a refresher course for all staff" as its sole Improve action. What is the main weakness?',
+            options: [
+              "Course costs across a wide branch network will outweigh any expected gain.",
+              "Training outcomes are hard to measure, so success cannot be proven.",
+              "It is not tied to a root cause proven to drive the problem in analysis.",
+              "Classroom habits fade quickly, so gains vanish after a few months."
+            ],
+            answer: 2
+          },
+          {
+            num: 19,
+            q: "How are Agile and Kaizen most alike in practice?",
+            options: [
+              "Agile is for software delivery; Kaizen is for factory quality checks.",
+              "Both create a recurring rhythm in which the team adjusts how work is done.",
+              "Agile replaced Kaizen as banks moved from paper to digital workflows.",
+              "Kaizen fits routine operations; Agile fits only technology builds."
+            ],
+            answer: 1
+          },
+          {
+            num: 20,
+            q: "A branch loses walk-in customers because queues stay long, even though transactions are accurate and consistent. Which methodology fits best?",
+            options: [
+              "Lean, because the core problem is elapsed waiting time rather than output accuracy.",
+              "Six Sigma, because customer churn signals an unmeasured quality defect.",
+              "Kaizen, because queue lines are best handled informally by branch staff daily.",
+              "Business Process Re-Engineering, because lost customers always require full redesign."
+            ],
+            answer: 0
+          }
+        ]
+      },
+      {
+        id: "mod3",
+        name: "Module 3: Lean Methodology for Process Optimisation",
+        questions: [
+          {
+            num: 1,
+            q: "A loan-closure workflow has 180 minutes of active processing time and 4,500 minutes of total lead time. What is its process cycle efficiency?",
+            options: [
+              "About 25 percent, found by dividing lead time by active processing time.",
+              "Impossible to tell without converting 4,500 minutes into working days.",
+              "About 4 percent, found by dividing 180 minutes of process time by 4,500 minutes of lead time.",
+              "About 96 percent, since active processing represents value-adding work."
+            ],
+            answer: 2
+          },
+          {
+            num: 2,
+            q: "In that same workflow, officers double their processing speed across every step. What happens to the multi-day lead time?",
+            options: [
+              "It cuts in half because processing speed and lead time move in lockstep.",
+              "It drops by only a small fraction of a day because waiting makes up almost all elapsed time.",
+              "It stays completely unchanged because queues have nothing to do with processing speed.",
+              "It drops by several days because officer work drives most of the elapsed clock."
+            ],
+            answer: 1
+          },
+          {
+            num: 3,
+            q: "Which item is NOT one of the five classic Lean principles?",
+            options: [
+              "Standardise every step so every officer executes the exact same sequence identically.",
+              "Define value from the customer's perspective rather than internal preferences.",
+              "Map the value stream to expose end-to-end steps and timings.",
+              "Establish pull so work starts from real demand rather than forecasts or schedules."
+            ],
+            answer: 0
+          },
+          {
+            num: 4,
+            q: "A credit file sits untouched in an approval tray for eighteen hours waiting for a manager's signature. How should that time be classified?",
+            options: [
+              "Essential buffer time that smooths workload peaks for the approving manager.",
+              "Active process time because the file sits at a formal approval stage.",
+              "Value-adding time because manager sign-off is needed to complete the loan.",
+              "Non-value-adding waste, even if the signature itself serves a necessary control."
+            ],
+            answer: 3
+          },
+          {
+            num: 17,
+            q: "A team removes a step that copied details onto a paper ledger when the core system already stores them reliably. How should that step be classified?",
+            options: [
+              "Necessary control, because paper provides backup if terminals go down.",
+              "Waste, because the duplicate protected nothing and stopping it changes nothing vital.",
+              "Value-adding, because officers without terminal access could view the ledger.",
+              "Unclear until record-retention rules for that ledger type are checked."
+            ],
+            answer: 1
+          },
+          {
+            num: 18,
+            q: "Which mechanism best sustains a 5S layout over time?",
+            options: [
+              "Asking officers to tidy their desks before locking up each evening.",
+              "Having staff sign a written 5S policy acknowledging the new standards.",
+              "Running an annual head-office 5S audit across all branches.",
+              "Doing a quick weekly check against a reference photo and logging it on the scorecard."
+            ],
+            answer: 3
+          },
+          {
+            num: 19,
+            q: "What sets Kaizen apart from the other improvement methods covered here?",
+            options: [
+              "Its scope is small enough for an individual worker to act on within their own job.",
+              "It requires zero data collection when baseline numbers are missing.",
+              "It is the only method that involves daily frontline workers at all.",
+              "It always yields bigger long-term gains than redesign or six-sigma projects."
+            ],
+            answer: 0
+          },
+          {
+            num: 20,
+            q: "A branch drops a verification check and suffers a loss five months later. What does this most likely show about the earlier review?",
+            options: [
+              "The check should have stayed because banking verifications are always essential controls.",
+              "Five months is too long for the loss to be linked to the removed check.",
+              "The review was right, but staff forgot to add a replacement check elsewhere.",
+              "The step was labelled waste before anyone checked what risk it was preventing."
+            ],
+            answer: 3
+          }
+        ]
+      },
+      {
+        id: "mod4",
+        name: "Module 4: Tools for Identifying and Mapping Inefficient Business Processes",
+        questions: [
+          {
+            num: 1,
+            q: "A team wants to see why corporate cheque-book applicants often make two branch trips instead of one. Which mapping tool fits best?",
+            options: [
+              "A SIPOC diagram, because it lists the inputs applicants bring in.",
+              "A value-stream map, because it tracks total elapsed time customers see.",
+              "A flowchart, because loops and repeat visits show up as backward branches from decisions.",
+              "A swimlane diagram, because repeat visits always stem from unit hand-offs."
+            ],
+            answer: 2
+          },
+          {
+            num: 2,
+            q: "Which process-mapping tool explicitly shows external or upstream suppliers to a process?",
+            options: [
+              "A flowchart, because third-party steps sit inside the main sequence.",
+              "A SIPOC diagram, because Suppliers is one of its five standard columns.",
+              "A swimlane diagram, because outside parties appear as extra horizontal lanes.",
+              "A value-stream map, because it captures lead time added by outside groups."
+            ],
+            answer: 1
+          },
+          {
+            num: 3,
+            q: "A card-dispute workflow crosses ten swimlane boundaries. What does that count most directly point to?",
+            options: [
+              "Ten separate control checkpoints that strengthen dispute governance.",
+              "Ten separate steps that can be automated to cut manual typing.",
+              "Ten separate units involved, which is excessive for any dispute flow.",
+              "Ten points where work pauses and waits for another party to pick it up."
+            ],
+            answer: 3
+          },
+          {
+            num: 4,
+            q: "Card-application corrections break down as: ID number 36%, date of birth 25%, postcode 18%, phone 13%, other 8%. Where should improvement start?",
+            options: [
+              "Postcode first, since wrong postcodes stop welcome packs from arriving.",
+              "Every field above ten percent, which covers ninety-two percent of repairs.",
+              "ID number and date of birth together, since they make up sixty-one percent of repairs.",
+              "A broad accuracy drive across all five fields to cover one hundred percent."
+            ],
+            answer: 2
+          },
+          {
+            num: 5,
+            q: "A branch logs 9, 12, 10, and 13 service complaints over four months. A manager asks why complaints are climbing. What is the best response?",
+            options: [
+              "Check the two higher months to see what changed locally during those weeks.",
+              "Request figures for the prior twelve months before drawing conclusions from four points.",
+              "Report that complaints rose by over forty percent from month one to month four.",
+              "Compare the branch against peers of similar size to see if the trend is local."
+            ],
+            answer: 1
+          },
+          {
+            num: 6,
+            q: "Which pattern on a control chart signals a genuine non-random shift in process performance?",
+            options: [
+              "A monthly reading that is twelve percent higher than the prior month.",
+              "Two consecutive readings that both sit above the overall mean line.",
+              "Seven or more consecutive points sitting on the same side of the mean line.",
+              "Any single reading noticeably higher than the one right before it."
+            ],
+            answer: 2
+          },
+          {
+            num: 7,
+            q: "A fishbone diagram points to one cause behind 31 of 70 exceptions and another behind all 70. Which should be pursued first?",
+            options: [
+              "Both together, since fixing just one leaves many exceptions untouched.",
+              "Neither yet, until a bigger sample confirms the fishbone diagram.",
+              "The cause behind all 70, because one structural fix beats piecemeal effort.",
+              "The cause behind 31, because it ties to named staff and is quick to fix."
+            ],
+            answer: 2
+          },
+          {
+            num: 8,
+            q: 'When should an analyst stop asking "Why?" in a 5 Whys root-cause exercise?',
+            options: [
+              "After five rounds of questioning, since five is the rule of the method.",
+              "Once participants agree on the most believable explanation on the table.",
+              "As soon as the answer points outside the team's own departmental control.",
+              'When reaching a cause the team can act on, before the next "Why?" leaves its influence.'
+            ],
+            answer: 3
+          },
+          {
+            num: 9,
+            q: 'On a fishbone diagram, where does "the customer lookup screen fails to show biometric match status" belong?',
+            options: [
+              "People, because tellers sometimes skip manual secondary checks.",
+              "Process, because lookup sits inside the documented intake sequence.",
+              "Environment, because screen glare makes status indicators hard to read.",
+              "Technology, because the software fails to display key data at a decision point."
+            ],
+            answer: 3
+          },
+          {
+            num: 10,
+            q: "A live floor screen shows current teller queue length and open counters. What question does it answer?",
+            options: [
+              "Which root cause drives the largest share of recurring queue delays.",
+              "Whether wait times are trending up or down across recent months.",
+              "What is happening on the branch floor right now that needs immediate action.",
+              "Which workflow step holds the biggest share of total processing time."
+            ],
+            answer: 2
+          },
+          {
+            num: 11,
+            q: "Why rank risks by frequency times impact in a Pareto view for payment fraud?",
+            options: [
+              "Fraud counts shift fast, so raw counts go stale within weeks.",
+              "Fraud logs are messy, making raw frequency counts unreliable.",
+              "A rare event with severe impact would otherwise sit low on the chart.",
+              "Regulators require ranking fraud risks by loss severity rather than count."
+            ],
+            answer: 2
+          },
+          {
+            num: 12,
+            q: "A team builds a process map strictly from policy manuals rather than watching work happen. What is the biggest risk?",
+            options: [
+              "It misses external partner steps that policy manuals rarely spell out.",
+              "It captures work as policy imagines it rather than how it actually runs day to day.",
+              "It lacks step timings that must be collected separately before mapping.",
+              "It misses recent tweaks whenever manuals lag behind operational changes."
+            ],
+            answer: 1
+          },
+          {
+            num: 13,
+            q: "Which use case fits a heatmap best in retail banking?",
+            options: [
+              "Spotting which step in a mobile loan application sees the sharpest drop-off.",
+              "Ranking top root causes of statement errors to guide fix priorities.",
+              "Tracking monthly average queue waits across regional branches for a year.",
+              "Showing live transaction traffic so managers can shift breaks mid-day."
+            ],
+            answer: 0
+          },
+          {
+            num: 14,
+            q: "A manager reacts with a new instruction every time a monthly metric moves slightly. What is the likely effect?",
+            options: [
+              "Results steady down as each adjustment brings the metric back to target.",
+              "Little changes because monthly tweaks are too slow to affect daily work.",
+              "Variation rises because each reaction adds another disturbance to the system.",
+              "Performance improves steadily as close attention keeps staff focused."
+            ],
+            answer: 2
+          },
+          {
+            num: 15,
+            q: "In a SIPOC diagram for standing-order setup, what belongs in the Suppliers column?",
+            options: [
+              "The standing-order instruction once active on the customer's account.",
+              "The service officer who keys and verifies the instruction in the system.",
+              "The central clearing or mandate registry that supplies external data outside bank control.",
+              "The signed mandate form handed in by the customer at the counter."
+            ],
+            answer: 2
+          },
+          {
+            num: 16,
+            q: "Why count hand-offs early in a process diagnostic?",
+            options: [
+              "Hand-offs are quick to count and often explain much of total elapsed delay.",
+              "Hand-off counts tell you which units must send members to the project team.",
+              "Hand-off counts measure control density needed for operational risk scoring.",
+              "Hand-off counts act as the post-project metric for judging success."
+            ],
+            answer: 0
+          },
+          {
+            num: 17,
+            q: 'A 5 Whys exercise stops at "the officer made a keying error." What is wrong with that conclusion?',
+            options: [
+              "It stops before five questions, breaking the method's minimum rule.",
+              "It names a person rather than a group, violating no-blame principles.",
+              "It was not checked with the officer, so the statement may be wrong.",
+              "It restates a symptom rather than reaching a cause anyone can act on."
+            ],
+            answer: 3
+          },
+          {
+            num: 18,
+            q: "What does a run chart add that a single monthly exception summary misses?",
+            options: [
+              "A forecast of future performance built from past period averages.",
+              "A breakdown of error types ranked from largest to smallest share.",
+              "Sequence over time, separating a sliding branch from a busy one.",
+              "Side-by-side peer scores showing how the branch ranks across the network."
+            ],
+            answer: 2
+          },
+          {
+            num: 19,
+            q: "Which habit most clearly separates data analysis from mere assertion when reading branch metrics?",
+            options: [
+              "Normalising numbers by volume or staffing before comparing branches.",
+              "Sorting branches from top to bottom so extreme cases stand out.",
+              "Pulling the biggest dataset possible so conclusions rest on large counts.",
+              "Turning figures into charts so patterns are easy for leaders to spot."
+            ],
+            answer: 0
+          },
+          {
+            num: 20,
+            q: "A flagship branch records the highest raw error count in the bank and also the highest transaction volume. What can you conclude right away?",
+            options: [
+              "The branch needs extra training because it makes more errors than any peer.",
+              "Very little until errors are scaled against transaction volume or staffing.",
+              "The branch is understaffed relative to volume, which drives most errors.",
+              "Performance is fine because busy branches naturally make more mistakes."
+            ],
+            answer: 1
+          }
+        ]
+      },
+      {
+        id: "mod5",
+        name: "Module 5: Fraud, Risk & Internal Controls",
+        questions: [
+          {
+            num: 1,
+            q: "Why does an operational excellence course include a module on fraud and controls?",
+            options: [
+              "Fraud losses are always a bank's largest single operating expense each year.",
+              "Fraud analytics tools are identical to statistical tools used in process mapping.",
+              "Controls often look like waste under a customer-value test, risking accidental removal.",
+              "Regulators mandate fraud modules inside every entry-level operations course."
+            ],
+            answer: 2
+          },
+          {
+            num: 2,
+            q: "A branch vault requires two keys held separately. The second key holder takes six weeks leave and leaves their key with the branch manager, who already holds the first key. Is the control working?",
+            options: [
+              "No, because one person now holds both keys and two are no longer required together.",
+              "Yes, because both officers agreed openly before leave started.",
+              "Partly, because the branch manager is senior and the arrangement is temporary.",
+              "It depends on whether the hand-over was logged in the branch risk register."
+            ],
+            answer: 0
+          },
+          {
+            num: 3,
+            q: "A supervisor override password is shared among three team leads so shifts run smoothly. What is the main consequence?",
+            options: [
+              "Team leads share blame for mistakes, slightly lowering personal accountability.",
+              "Overrides happen faster, raising the number of exceptions cleared daily.",
+              "The audit trail breaks down while the control still looks intact on paper.",
+              "Other staff are more likely to overhear or guess the password."
+            ],
+            answer: 2
+          },
+          {
+            num: 4,
+            q: "A customer signs a source-of-funds form at the end of the business day after a large cash deposit was already posted. How should that be judged?",
+            options: [
+              "Acceptable as long as the form is finished before end-of-day close.",
+              "A detective control which is normal for cash-deposit compliance.",
+              "Sufficient if the officer who took the deposit fills out the form later.",
+              "A record rather than a control, because it happens after the event it should govern."
+            ],
+            answer: 3
+          },
+          {
+            num: 5,
+            q: "An account receives nine cash deposits of equal size, each just under the reporting threshold, across three weeks. Why did single-transaction rules miss this?",
+            options: [
+              "Cash deposits are not checked by automated rules the way transfers are.",
+              "No single deposit crosses a rule limit, so per-transaction checks see nothing.",
+              "Different tellers took the deposits, so no single teller saw enough to notice.",
+              "The account was brand new, so baseline profiles were not built yet."
+            ],
+            answer: 1
+          },
+          {
+            num: 6,
+            q: "Which corner of the fraud triangle does process design directly influence?",
+            options: [
+              "Pressure, by easing financial strain through better pay and support.",
+              "Rationalisation, by reinforcing ethics through recurring staff talks.",
+              "Opportunity, which is shaped directly by how workflows and controls are built.",
+              "All three corners equally whenever internal controls are tightened."
+            ],
+            answer: 2
+          },
+          {
+            num: 7,
+            q: "A profile logs in from an unknown device in another country, adds a new payee four minutes later, and initiates a large transfer six minutes after that. What makes this stand out?",
+            options: [
+              "The new payee added to an account that normally pays regular bills.",
+              "The sequence of events compressed tightly into ten minutes.",
+              "The transfer amount being far larger than normal monthly spend.",
+              "The foreign location differing from the customer's home address."
+            ],
+            answer: 1
+          },
+          {
+            num: 8,
+            q: "A daily suspense reconciliation is both prepared and signed off by the same officer. What is the core weakness?",
+            options: [
+              "It takes longer because one officer does both preparation and sign-off.",
+              "There is no independent review, no matter how careful that officer is.",
+              "The officer may lack rank to approve items of that financial size.",
+              "Audit reviewers cannot tell who checked the reconciliation afterwards."
+            ],
+            answer: 1
+          },
+          {
+            num: 9,
+            q: "Which option relies on a single authentication factor rather than multi-factor authentication?",
+            options: [
+              "Entering a password plus a one-time code sent to a registered phone.",
+              "Inserting a payment card and entering a four-digit PIN.",
+              "Providing a one-time code plus answering a security question set at onboarding.",
+              "Using a fingerprint alone to approve a transfer inside a banking app."
+            ],
+            answer: 3
+          },
+          {
+            num: 10,
+            q: "What does EMV chip technology mainly protect against?",
+            options: [
+              "Replay of card data skimmed or captured from an earlier transaction.",
+              "Online card-not-present fraud where no physical card is used.",
+              "Spending on a lost or stolen card before the cardholder notices it is missing.",
+              "Snooping on a customer's PIN while they key it at a terminal."
+            ],
+            answer: 0
+          },
+          {
+            num: 11,
+            q: "A branch reorganisation drops the second reviewer from a daily settlement check. What is the underlying process mistake?",
+            options: [
+              "The remaining reviewer was not given extra training to work alone.",
+              "Control impacts were not evaluated when reshaping roles and responsibilities.",
+              "Staff whose roles shifted were not consulted before the change took effect.",
+              "The procedure manual was not updated to match the new check setup."
+            ],
+            answer: 1
+          },
+          {
+            num: 12,
+            q: "Which control structure prevents any single person from controlling a transaction from start to finish?",
+            options: [
+              "Dual control, requiring two officers present together for restricted access.",
+              "Maker-checker, requiring a second person to verify before release.",
+              "Independent review, having someone outside the process examine activity.",
+              "Segregation of duties, separating initiation, approval, and reconciliation."
+            ],
+            answer: 3
+          },
+          {
+            num: 13,
+            q: "A transaction-monitoring alert queue produces six hundred alerts every morning. What is the chief risk?",
+            options: [
+              "Reviewers rush or skim, letting genuine high-risk alerts slip past.",
+              "Computing resources get tied up and slow down live customer payments.",
+              "Customers face longer holds because more payments get flagged.",
+              "Hiring analysts to clear the queue adds heavy staffing cost."
+            ],
+            answer: 0
+          },
+          {
+            num: 14,
+            q: "A client initiates a large one-off transfer to a new payee from their usual device three days after an expected bonus credit of matching size. What is the best step?",
+            options: [
+              "Escalate as suspicious immediately since the amount exceeds usual turnover.",
+              "Hold the transfer while reviewing three full months of account history.",
+              "Release right away because the bonus credit explains where funds came from.",
+              "Confirm with the client via an established, trusted contact channel, then release."
+            ],
+            answer: 3
+          },
+          {
+            num: 15,
+            q: "Which Nigerian banking identifier links a customer's accounts across banks using biometrics?",
+            options: [
+              "Tax Identification Number issued for revenue administration.",
+              "National Identification Number issued by NIMC.",
+              "Bank Verification Number linked across financial institutions.",
+              "Local bank account number unique to the issuing bank."
+            ],
+            answer: 2
+          },
+          {
+            num: 16,
+            q: "Why is identity verification often called the foundational control on which later controls depend?",
+            options: [
+              "Regulators scrutinise identity checks more closely than any other control.",
+              "It is the only onboarding check that cannot be redone after opening.",
+              "If identity is established wrongly, every later control acts on the wrong person.",
+              "It sits first in line, so delays there slow down every later step."
+            ],
+            answer: 2
+          }
+        ]
+      }
+    ];
+
+    // App State
+    let activeModule = "all";
+    let mode = "practice"; // "practice" | "key"
+    let searchTerm = "";
+    let userAnswers = {}; // { "mod2-13": 0 }
+    let shuffledOrder = {};
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    // Theme Setup
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("mcq_theme") || "light";
+    setTheme(savedTheme);
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("mcq_theme", theme);
+      themeToggle.textContent = theme === "dark" ? "☀️ White Mode" : "🌙 Dark Mode";
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      setTheme(current === "dark" ? "light" : "dark");
+    });
+
+    // Mode Switching
+    const practiceModeBtn = document.getElementById("practiceModeBtn");
+    const keyModeBtn = document.getElementById("keyModeBtn");
+
+    practiceModeBtn.addEventListener("click", () => {
+      mode = "practice";
+      practiceModeBtn.classList.add("active");
+      keyModeBtn.classList.remove("active");
+      render();
+    });
+
+    keyModeBtn.addEventListener("click", () => {
+      mode = "key";
+      keyModeBtn.classList.add("active");
+      practiceModeBtn.classList.remove("active");
+      render();
+    });
+
+    // Search
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchTerm = e.target.value.trim().toLowerCase();
+      render();
+    });
+
+    // Shuffle
+    document.getElementById("shuffleBtn").addEventListener("click", () => {
+      modules.forEach((mod) => {
+        const indices = mod.questions.map((_, idx) => idx);
+        for (let i = indices.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [indices[i], indices[j]] = [indices[j], indices[i]];
+        }
+        shuffledOrder[mod.id] = indices;
+      });
+      render();
+    });
+
+    // Reset
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      userAnswers = {};
+      shuffledOrder = {};
+      render();
+    });
+
+    function renderModuleTabs() {
+      const tabsEl = document.getElementById("moduleTabs");
+      tabsEl.innerHTML = "";
+
+      const allBtn = document.createElement("button");
+      allBtn.className = `module-tab ${activeModule === "all" ? "active" : ""}`;
+      allBtn.textContent = `All Modules (${modules.reduce((a, m) => a + m.questions.length, 0)})`;
+      allBtn.onclick = () => {
+        activeModule = "all";
+        render();
+      };
+      tabsEl.appendChild(allBtn);
+
+      modules.forEach((mod) => {
+        const btn = document.createElement("button");
+        btn.className = `module-tab ${activeModule === mod.id ? "active" : ""}`;
+        btn.textContent = `${mod.name.split(":")[0]} (${mod.questions.length})`;
+        btn.onclick = () => {
+          activeModule = mod.id;
+          render();
+        };
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function updateStats(visibleQuestions) {
+      const total = visibleQuestions.length;
+      let answered = 0;
+      let correct = 0;
+
+      visibleQuestions.forEach((item) => {
+        const key = `${item.modId}-${item.num}`;
+        if (userAnswers[key] !== undefined) {
+          answered++;
+          if (userAnswers[key] === item.answer) correct++;
+        }
+      });
+
+      document.getElementById("statTotal").textContent = total;
+      document.getElementById("statAnswered").textContent = answered;
+      document.getElementById("statCorrect").textContent = correct;
+      const acc = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      document.getElementById("statAccuracy").textContent = `${acc}%`;
+
+      const pct = total > 0 ? (answered / total) * 100 : 0;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+    }
+
+    function render() {
+      renderModuleTabs();
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = "";
+
+      const filteredModules = modules.filter(
+        (mod) => activeModule === "all" || mod.id === activeModule
+      );
+
+      let visibleFlat = [];
+
+      filteredModules.forEach((mod) => {
+        const order = shuffledOrder[mod.id] || mod.questions.map((_, i) => i);
+        const orderedQuestions = order.map((idx) => mod.questions[idx]);
+
+        const matching = orderedQuestions.filter((item) => {
+          if (!searchTerm) return true;
+          const haystack = (item.q + " " + item.options.join(" ")).toLowerCase();
+          return haystack.includes(searchTerm);
+        });
+
+        if (matching.length === 0) return;
+
+        matching.forEach((m) => visibleFlat.push({ ...m, modId: mod.id }));
+
+        const section = document.createElement("section");
+        section.className = "module-section";
+
+        const header = document.createElement("div");
+        header.className = "module-header";
+        header.innerHTML = `
+          <h2>${mod.name}</h2>
+          <span class="module-count">${matching.length} question${matching.length > 1 ? "s" : ""}</span>
+        `;
+        section.appendChild(header);
+
+        matching.forEach((item) => {
+          const qKey = `${mod.id}-${item.num}`;
+          const selected = userAnswers[qKey];
+          const isAnswered = selected !== undefined;
+
+          const card = document.createElement("div");
+          card.className = "question-card";
+
+          const title = document.createElement("div");
+          title.className = "q-title";
+          title.innerHTML = `<span class="q-badge">Q${item.num}</span> ${item.q}`;
+          card.appendChild(title);
+
+          const optList = document.createElement("div");
+          optList.className = "options-list";
+
+          item.options.forEach((optText, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "option-btn";
+
+            let tag = "";
+            if (mode === "key") {
+              if (idx === item.answer) {
+                btn.classList.add("correct");
+                tag = `<span class="feedback-tag" style="color: var(--correct);">✓ Answer</span>`;
+              }
+              btn.disabled = true;
+            } else {
+              if (isAnswered) {
+                btn.disabled = true;
+                if (idx === item.answer) {
+                  btn.classList.add("correct");
+                  tag = `<span class="feedback-tag" style="color: var(--correct);">✓ Correct</span>`;
+                } else if (idx === selected) {
+                  btn.classList.add("wrong");
+                  tag = `<span class="feedback-tag" style="color: var(--wrong);">✗ Incorrect</span>`;
+                }
+              } else {
+                btn.onclick = () => {
+                  userAnswers[qKey] = idx;
+                  render();
+                };
+              }
+            }
+
+            btn.innerHTML = `
+              <span class="option-letter">${LETTERS[idx]}.</span>
+              <span>${optText}</span>
+              ${tag}
+            `;
+            optList.appendChild(btn);
+          });
+
+          card.appendChild(optList);
+          section.appendChild(card);
+        });
+
+        container.appendChild(section);
+      });
+
+      if (visibleFlat.length === 0) {
+        container.innerHTML = `<div class="empty-state">No questions matched "${searchTerm}".</div>`;
+      }
+
+      updateStats(visibleFlat);
+    }
+
+    render();
+  </script>
+</body>
+</html>
